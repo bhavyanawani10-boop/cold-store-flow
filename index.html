@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sheetala Cold Storage — User Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Akshar:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090F;
+  --glass:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.09);
+  --border-hi:rgba(255,255,255,0.14);
+  --text:rgba(255,255,255,0.90);
+  --muted:rgba(255,255,255,0.42);
+  --dim:rgba(255,255,255,0.18);
+
+  --b1:#60A5FA; --b1-d:rgba(96,165,250,0.10); --b1-b:rgba(96,165,250,0.28);
+  --sky:#38BDF8; --sky-d:rgba(56,189,248,0.10); --sky-b:rgba(56,189,248,0.28);
+  --b2:#3B82F6; --b2-d:rgba(59,130,246,0.10); --b2-b:rgba(59,130,246,0.28);
+  --ai:#818CF8; --ai-d:rgba(129,140,248,0.12); --ai-b:rgba(129,140,248,0.30);
+  --amb:#FBBF24; --amb-d:rgba(251,191,36,0.10); --amb-b:rgba(251,191,36,0.26);
+  --cor:#FB923C; --cor-d:rgba(251,146,60,0.10); --cor-b:rgba(251,146,60,0.26);
+  --pur:#A78BFA; --pur-d:rgba(167,139,250,0.10); --pur-b:rgba(167,139,250,0.26);
+  --pnk:#F472B6; --pnk-d:rgba(244,114,182,0.10); --pnk-b:rgba(244,114,182,0.26);
+  --red:#F87171; --red-d:rgba(248,113,113,0.10); --red-b:rgba(248,113,113,0.26);
+  --wa:#25D366;  --wa-d:rgba(37,211,102,0.08);  --wa-b:rgba(37,211,102,0.22);
+
+  --fh:'Akshar',sans-serif;
+  --fb:'Inter',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);min-height:100vh;overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(96,165,250,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,0.025) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0
+}
+
+.page{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:20px 16px 56px}
+
+/* ── Legend ── */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;padding:14px 16px;background:var(--glass);border:1px solid var(--border);border-radius:16px}
+.legend-title{font-family:var(--fh);font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--muted);width:100%;margin-bottom:6px}
+.li{display:flex;align-items:center;gap:5px;font-family:var(--fb);font-size:10px;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:3px 8px;border-radius:100px}
+.ld{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ── Zone ── */
+.zone{border-radius:18px;border:1px solid var(--border);padding:18px 16px 16px;margin-bottom:12px;position:relative;overflow:hidden;opacity:0;transform:translateY(12px);animation:fadeUp .4s ease forwards}
+.zone:nth-child(2){animation-delay:.05s}.zone:nth-child(3){animation-delay:.10s}.zone:nth-child(4){animation-delay:.15s}
+.zone:nth-child(5){animation-delay:.20s}.zone:nth-child(6){animation-delay:.25s}.zone:nth-child(7){animation-delay:.30s}
+.zone:nth-child(8){animation-delay:.35s}.zone:nth-child(9){animation-delay:.40s}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.zone::before{content:'';position:absolute;top:0;left:0;right:0;height:1px}
+
+.za{background:linear-gradient(130deg,rgba(96,165,250,.07) 0%,transparent 55%);border-color:rgba(96,165,250,.18)}.za::before{background:linear-gradient(90deg,var(--b1),transparent)}
+.zb{background:linear-gradient(130deg,rgba(56,189,248,.06) 0%,transparent 55%);border-color:rgba(56,189,248,.16)}.zb::before{background:linear-gradient(90deg,var(--sky),transparent)}
+.zbs{background:linear-gradient(130deg,rgba(129,140,248,.08) 0%,transparent 55%);border-color:rgba(129,140,248,.20)}.zbs::before{background:linear-gradient(90deg,var(--ai),transparent)}
+.zc{background:linear-gradient(130deg,rgba(59,130,246,.06) 0%,transparent 55%);border-color:rgba(59,130,246,.18)}.zc::before{background:linear-gradient(90deg,var(--b2),transparent)}
+.zd{background:linear-gradient(130deg,rgba(251,191,36,.05) 0%,transparent 55%);border-color:rgba(251,191,36,.16)}.zd::before{background:linear-gradient(90deg,var(--amb),transparent)}
+.ze{background:linear-gradient(130deg,rgba(251,146,60,.05) 0%,transparent 55%);border-color:rgba(251,146,60,.16)}.ze::before{background:linear-gradient(90deg,var(--cor),transparent)}
+.zf{background:linear-gradient(130deg,rgba(167,139,250,.06) 0%,transparent 55%);border-color:rgba(167,139,250,.16)}.zf::before{background:linear-gradient(90deg,var(--pur),transparent)}
+.zg{background:linear-gradient(130deg,rgba(244,114,182,.05) 0%,transparent 55%);border-color:rgba(244,114,182,.16)}.zg::before{background:linear-gradient(90deg,var(--pnk),transparent)}
+
+.zone-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ztag{font-family:var(--fh);font-size:9px;font-weight:700;letter-spacing:.16em;padding:3px 10px;border-radius:100px;border:1px solid;flex-shrink:0}
+.ztitle{font-family:var(--fh);font-size:15px;font-weight:600;letter-spacing:.02em}
+
+/* ── DESKTOP flow row ── */
+.flow-row{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.flow-row::-webkit-scrollbar{height:3px}.flow-row::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MOBILE flow column ── */
+.flow-col{display:none;flex-direction:column;align-items:stretch;gap:0}
+
+/* ── Step card (mobile only) ── */
+.step-card{background:rgba(255,255,255,0.04);border:1px solid var(--border-hi);border-radius:14px;padding:12px 14px;position:relative}
+.step-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,0.03) 0%,transparent 50%);pointer-events:none}
+.step-num{font-family:var(--fh);font-size:8px;font-weight:700;letter-spacing:.12em;margin-bottom:6px;opacity:.55}
+.step-title{font-family:var(--fh);font-size:13px;font-weight:600;margin-bottom:4px}
+.step-desc{font-family:var(--fb);font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+
+/* Mobile arrow between steps */
+.m-arrow{display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:2px}
+.m-arrow-line{width:1px;height:20px;opacity:.3}
+.m-arrow-head{width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);opacity:.6}
+.m-arrow-lbl{font-family:var(--fb);font-size:9px;color:var(--muted);text-align:center;margin-top:2px}
+
+/* Branch split on mobile */
+.m-branches{display:flex;flex-direction:column;gap:10px}
+.m-branch{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.m-branch-tag{font-family:var(--fb);font-size:8px;font-weight:600;letter-spacing:.06em;margin-bottom:6px;opacity:.6}
+.m-branch-title{font-family:var(--fh);font-size:12px;font-weight:600;margin-bottom:3px}
+.m-branch-desc{font-family:var(--fb);font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* Shared atoms */
+.chip{display:inline-flex;align-items:center;font-family:var(--fb);font-size:10px;font-weight:600;border-radius:5px;padding:3px 7px;white-space:nowrap;border:1px solid}
+.chip-sm{font-size:8.5px;padding:2px 5px}
+.chip-blk{display:flex;justify-content:center;width:100%;margin-bottom:4px}
+.btn{display:block;width:100%;font-family:var(--fh);font-size:10px;font-weight:600;text-align:center;padding:7px 6px;border-radius:7px;border:1px solid;letter-spacing:.05em;margin-top:5px}
+.s-lbl{font-family:var(--fb);font-size:9px;color:var(--muted);margin-bottom:2px}
+.s-val{font-family:var(--fb);font-size:11px;font-weight:600;margin-bottom:4px}
+.s-field{font-family:var(--fb);font-size:9px;color:var(--dim);border:1px solid var(--border);border-radius:5px;padding:4px 7px;margin-bottom:4px;background:rgba(0,0,0,0.25);width:100%}
+.s-sep{width:100%;height:1px;background:var(--border);margin:7px 0}
+.s-row{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.s-rowsb{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.bar-track{height:5px;border-radius:3px;background:var(--border);margin-bottom:4px;overflow:hidden}
+.bf-b1{height:100%;border-radius:3px;background:var(--b1)}.bf-red{height:100%;border-radius:3px;background:var(--red)}.bf-sky{height:100%;border-radius:3px;background:var(--sky)}
+
+/* colour tokens */
+.cb1{color:var(--b1);background:var(--b1-d);border-color:var(--b1-b)}
+.csky{color:var(--sky);background:var(--sky-d);border-color:var(--sky-b)}
+.cb2{color:var(--b2);background:var(--b2-d);border-color:var(--b2-b)}
+.cai{color:var(--ai);background:var(--ai-d);border-color:var(--ai-b)}
+.camb{color:var(--amb);background:var(--amb-d);border-color:var(--amb-b)}
+.ccor{color:var(--cor);background:var(--cor-d);border-color:var(--cor-b)}
+.cpur{color:var(--pur);background:var(--pur-d);border-color:var(--pur-b)}
+.cpnk{color:var(--pnk);background:var(--pnk-d);border-color:var(--pnk-b)}
+.cred{color:var(--red);background:var(--red-d);border-color:var(--red-b)}
+.cwa{color:var(--wa);background:var(--wa-d);border-color:var(--wa-b)}
+.cdim{color:var(--muted);background:var(--glass);border-color:var(--border)}
+
+/* toggle */
+.toggle{width:24px;height:13px;border-radius:7px;display:flex;align-items:center;padding:0 2px;flex-shrink:0;border:1px solid}
+.ton{background:rgba(96,165,250,0.28);border-color:var(--b1-b);justify-content:flex-end}.toff{background:rgba(255,255,255,0.07);border-color:var(--border);justify-content:flex-start}
+.tdot{width:9px;height:9px;border-radius:50%;background:white;opacity:.9}
+/* checkbox */
+.cb{width:10px;height:10px;border-radius:2px;flex-shrink:0;border:1px solid}
+.cbon{background:rgba(96,165,250,0.28);border-color:var(--b1-b)}.cboff{background:transparent;border-color:var(--border-hi)}
+
+/* lang toggle */
+.lt{display:flex;align-items:center;gap:3px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);border-radius:5px;padding:2px;margin-bottom:6px;width:100%}
+.lt-opt{flex:1;text-align:center;font-family:var(--fh);font-size:8px;font-weight:700;padding:3px;border-radius:4px;letter-spacing:.04em}
+.lt-on{background:var(--b1);color:#07090F}.lt-off{color:var(--muted)}
+
+/* theme badge */
+.tbadge{display:flex;align-items:center;gap:4px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);border-radius:5px;padding:3px 6px;margin-bottom:6px;width:100%;justify-content:center;font-family:var(--fb);font-size:8.5px;color:var(--b1)}
+.th-half{padding:1px 6px;border-radius:3px;font-size:7.5px;font-weight:700}
+.th-dark{background:rgba(0,0,0,.5);color:var(--b1)}.th-light{background:rgba(255,255,255,.18);color:rgba(255,255,255,.6)}
+
+/* ── Desktop phone frame ── */
+.phone{width:115px;min-width:115px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--border-hi);overflow:hidden;flex-shrink:0;position:relative}
+.phone::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 50%);pointer-events:none}
+.ph-head{padding:6px 8px 5px;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.03)}
+.ph-title{font-family:var(--fh);font-size:8px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-body{padding:7px 8px 6px}
+.ph-foot{border-top:1px solid var(--border);display:flex;background:rgba(0,0,0,0.3)}
+.ph-foot span{flex:1;font-family:var(--fb);font-size:6px;text-align:center;padding:4px 0;color:var(--muted);font-weight:500}
+.ph-foot span.act{color:inherit}
+.ph-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+.ph-lbl{font-family:var(--fb);font-size:8.5px;color:var(--muted);text-align:center;max-width:115px;line-height:1.3}
+
+/* Desktop atoms at smaller scale */
+.phone .s-lbl{font-size:6.5px}.phone .s-val{font-size:8px;margin-bottom:3px}.phone .s-field{font-size:7px;padding:3px 5px;margin-bottom:3px}
+.phone .btn{font-size:7px;padding:5px 4px;border-radius:5px;margin-top:3px}
+.phone .chip{font-size:7px;padding:2px 5px}.phone .chip-sm{font-size:6px;padding:1px 4px}
+.phone .lt-opt{font-size:7px;padding:2px}.phone .tbadge{font-size:7px;padding:2px 5px}.phone .th-half{font-size:6.5px;padding:1px 4px}
+.phone .lt{margin-bottom:4px}.phone .tbadge{margin-bottom:4px}
+.phone .s-sep{margin:4px 0}.phone .bar-track{height:4px;margin-bottom:3px}
+.phone .toggle{width:20px;height:11px}.phone .tdot{width:7px;height:7px}
+.phone .cb{width:9px;height:9px}
+
+/* Desktop arrow */
+.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;flex-shrink:0;padding-top:50px}
+.arr-line{display:flex;align-items:center;width:100%}
+.arr-shaft{flex:1;height:1px;opacity:.3}
+.arr-head{width:5px;height:5px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin-left:-3px;opacity:.6;flex-shrink:0}
+.arr-lbl{font-family:var(--fb);font-size:7px;text-align:center;white-space:nowrap;margin-top:4px;color:var(--muted)}
+
+/* Desktop diamond */
+.diamond-wrap{display:flex;flex-direction:column;align-items:center;padding-top:26px;flex-shrink:0}
+.diamond{width:68px;height:68px;transform:rotate(45deg);border-radius:5px;display:flex;align-items:center;justify-content:center;border:1px solid;flex-shrink:0}
+.diamond-inner{transform:rotate(-45deg);text-align:center;font-family:var(--fh);font-size:7.5px;font-weight:700;line-height:1.3;padding:2px}
+.d-lbl{font-family:var(--fb);font-size:7px;color:var(--muted);margin-top:5px;text-align:center}
+
+/* Desktop branches */
+.branches{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.branch-row{display:flex;align-items:flex-start;gap:0}
+.branch-tag{font-family:var(--fb);font-size:7px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-bottom:3px;opacity:.7}
+
+/* Desktop WA phone */
+.wa-phone{width:115px;min-width:115px;border-radius:14px;background:var(--wa-d);border:1px solid var(--wa-b);overflow:hidden;flex-shrink:0}
+.wa-head{background:rgba(37,211,102,0.18);padding:6px 8px}
+.wa-htitle{font-family:var(--fh);font-size:8px;font-weight:600;color:var(--wa)}
+.wa-body{padding:6px 8px}
+.wa-bubble{background:rgba(37,211,102,0.10);border:1px solid rgba(37,211,102,.18);border-radius:5px;padding:5px 6px;margin-bottom:3px;font-family:var(--fb);font-size:7px;color:var(--wa);line-height:1.5}
+.wa-bubble strong{font-size:8px;display:block;margin-bottom:1px}
+.wa-tick{font-family:var(--fb);font-size:7px;color:rgba(37,211,102,.45);text-align:right}
+
+/* status card */
+.scard{border-radius:10px;padding:9px 12px;font-family:var(--fb);font-size:9px;line-height:1.5;flex-shrink:0;white-space:nowrap;border:1px solid}
+.scard strong{font-family:var(--fh);display:block;font-size:10px;margin-bottom:2px}
+/* err block */
+.errblock{background:var(--red-d);border:1px solid var(--red-b);border-radius:12px;padding:10px 12px;font-family:var(--fb);font-size:9px;color:var(--red);width:115px;min-width:115px;flex-shrink:0}
+.errblock strong{font-family:var(--fh);font-size:10px;display:block;margin-bottom:3px}
+
+/* ISO map desktop */
+.iso-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:5px}
+.iso-cell{aspect-ratio:1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:6px;font-weight:700;border:1px solid;flex-direction:column;gap:1px}
+.occ{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.32);color:var(--red)}
+.free{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.35);color:var(--b1)}
+.sel{background:rgba(129,140,248,.26);border-color:rgba(129,140,248,.52);color:var(--ai)}
+.part{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.30);color:var(--amb)}
+.ai-pill{background:var(--ai-d);border:1px solid var(--ai-b);border-radius:4px;padding:4px 5px;font-family:var(--fb);font-size:6.5px;color:var(--ai);line-height:1.5;margin-bottom:4px}
+.ai-pill strong{font-family:var(--fh);font-size:7px;display:block;margin-bottom:1px}
+
+/* cross connector */
+.cross{display:flex;align-items:center;gap:10px;padding:5px 14px;margin:2px 0}
+.cross-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.cross-liner{flex:1;height:1px;background:linear-gradient(270deg,var(--border),transparent)}
+.cross-text{font-family:var(--fb);font-size:8.5px;color:var(--muted);white-space:nowrap}
+
+/* WA phone mobile scale */
+.m-wa{background:var(--wa-d);border:1px solid var(--wa-b);border-radius:12px;overflow:hidden}
+.m-wa .wa-head{padding:8px 12px}.m-wa .wa-htitle{font-size:11px}
+.m-wa .wa-body{padding:8px 12px}
+.m-wa .wa-bubble{font-size:10px;padding:7px 8px;border-radius:7px}
+.m-wa .wa-bubble strong{font-size:11px}
+.m-wa .wa-tick{font-size:9px}
+
+/* ISO map mobile */
+.m-iso-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px}
+.m-iso-cell{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:9px;font-weight:700;border:1px solid;flex-direction:column;gap:1px}
+.m-ai-pill{background:var(--ai-d);border:1px solid var(--ai-b);border-radius:7px;padding:8px 10px;font-family:var(--fb);font-size:10px;color:var(--ai);line-height:1.6}
+.m-ai-pill strong{font-family:var(--fh);font-size:11px;display:block;margin-bottom:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:767px){
+  .flow-row{display:none}
+  .flow-col{display:flex}
+  .cross-text{white-space:normal;text-align:center;font-size:8px}
+  .cross{flex-wrap:wrap;gap:6px}
+  .cross-line,.cross-liner{flex:0 0 20px}
+  .ztitle{font-size:13px}
+}
+@media(min-width:768px){
+  .flow-col{display:none}
+  .flow-row{display:flex}
+}
+
+footer{text-align:center;padding:24px 0 10px;font-family:var(--fb);font-size:9px;color:var(--dim);letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-title">ZONE LEGEND</div>
+  <div class="li"><div class="ld" style="background:var(--b1)"></div>A — Login</div>
+  <div class="li"><div class="ld" style="background:var(--sky)"></div>B — Goods Arrival</div>
+  <div class="li"><div class="ld" style="background:var(--ai)"></div>B2 — Space Map + AI</div>
+  <div class="li"><div class="ld" style="background:var(--b2)"></div>C — Temperature</div>
+  <div class="li"><div class="ld" style="background:var(--amb)"></div>D — Staff</div>
+  <div class="li"><div class="ld" style="background:var(--cor)"></div>E — Billing</div>
+  <div class="li"><div class="ld" style="background:var(--pur)"></div>F — Owner Report</div>
+  <div class="li"><div class="ld" style="background:var(--pnk)"></div>G — Outward</div>
+  <div class="li"><div class="ld" style="background:var(--wa)"></div>WhatsApp</div>
+  <div class="li"><div class="ld" style="background:var(--red)"></div>Error path</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- A — LOGIN -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone za">
+  <div class="zone-hdr">
+    <div class="ztag cb1">A</div>
+    <div class="ztitle" style="color:var(--b1)">Login & Onboarding</div>
+  </div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:190px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--b1)">Sheetala Cold Store</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="tbadge"><span class="th-half th-dark">Dark</span><span style="opacity:.5;font-size:6px">/</span><span class="th-half th-light">Light</span><span style="font-size:6px">mode</span></div>
+          <div class="s-lbl">Phone number</div><div class="s-field">+91 98765 43210</div>
+          <div class="s-lbl">Password</div><div class="s-field">••••••••</div>
+          <div class="btn cb1">Login</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Splash / Login</div>
+    </div>
+    <div class="arrow" style="color:var(--b1)"><div class="arr-line"><div class="arr-shaft" style="background:var(--b1)"></div><div class="arr-head" style="border-color:var(--b1)"></div></div><div class="arr-lbl">tap login</div></div>
+    <div class="diamond-wrap"><div class="diamond" style="background:var(--b1-d);border-color:var(--b1-b)"><div class="diamond-inner" style="color:var(--b1)">New<br>user?</div></div><div class="d-lbl">Decision</div></div>
+    <div class="branches" style="margin-left:4px">
+      <!-- NO -->
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--b1);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--b1)"></div><div class="arr-head" style="border-color:var(--b1)"></div></div><div class="arr-lbl" style="color:var(--b1)">No — existing</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:190px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--text)">Dashboard</div></div>
+            <div class="ph-body">
+              <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+              <div class="s-row"><div class="chip cb1 chip-sm">840 bags</div><div class="chip csky chip-sm">12 clients</div></div>
+              <div class="s-sep"></div>
+              <div class="s-lbl">Recent entries</div>
+              <div class="s-rowsb" style="margin-top:2px"><div style="flex:1;height:7px;border-radius:3px;background:var(--glass)"></div><div class="chip cb1 chip-sm" style="margin-left:3px">IN</div></div>
+              <div class="s-rowsb"><div style="flex:1;height:7px;border-radius:3px;background:var(--glass)"></div><div class="chip ccor chip-sm" style="margin-left:3px">OUT</div></div>
+            </div>
+            <div class="ph-foot"><span class="act" style="color:var(--b1)">Stock</span><span>Temp</span><span>Staff</span><span>Bill</span></div>
+          </div>
+          <div class="ph-lbl">Home (existing)</div>
+        </div>
+      </div>
+      <!-- YES -->
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--muted);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--muted)"></div><div class="arr-head" style="border-color:var(--muted)"></div></div><div class="arr-lbl">Yes — register</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:190px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--text)">Create Account</div></div>
+            <div class="ph-body">
+              <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+              <div class="s-lbl">Full name</div><div class="s-field">Ramesh Sahu</div>
+              <div class="s-lbl">Phone</div><div class="s-field">+91 98765...</div>
+              <div class="s-lbl">Password</div><div class="s-field">••••••••</div>
+              <div class="btn cb1">Create account</div>
+            </div>
+          </div>
+          <div class="ph-lbl">Register</div>
+        </div>
+        <div class="arrow" style="color:var(--b1);min-width:32px"><div class="arr-line"><div class="arr-shaft" style="background:var(--b1)"></div><div class="arr-head" style="border-color:var(--b1)"></div></div><div class="arr-lbl">success</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:190px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--text)">Dashboard</div></div>
+            <div class="ph-body">
+              <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+              <div class="s-row"><div class="chip cb1 chip-sm">0 bags</div><div class="chip csky chip-sm">0 clients</div></div>
+              <div class="s-sep"></div>
+              <div style="text-align:center;padding:12px 0;font-size:8px;color:var(--dim)">No entries yet</div>
+              <div class="btn cb1">+ Add first stock</div>
+            </div>
+            <div class="ph-foot"><span class="act" style="color:var(--b1)">Stock</span><span>Temp</span><span>Staff</span><span>Bill</span></div>
+          </div>
+          <div class="ph-lbl">Home (new user)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--b1)">STEP 1</div>
+      <div class="step-title" style="color:var(--b1)">Login screen</div>
+      <div class="step-desc">User opens app. Sees language toggle (EN / हिं) and Dark/Light mode selector. Enters phone + password.</div>
+      <div class="lt" style="max-width:160px"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+      <div class="tbadge" style="max-width:200px"><span class="th-half th-dark">Dark</span><span style="opacity:.4;font-size:8px">/</span><span class="th-half th-light">Light</span><span>mode switch</span></div>
+      <div class="s-field" style="max-width:220px">+91 98765 43210</div>
+      <div class="s-field" style="max-width:220px">••••••••</div>
+      <div class="btn cb1" style="max-width:220px;margin-top:6px">Login</div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--b1)"></div><div class="m-arrow-head" style="border-color:var(--b1)"></div><div class="m-arrow-lbl">tap login</div></div>
+    <div class="m-branches">
+      <div class="m-branch" style="border-color:var(--b1-b);background:var(--b1-d)">
+        <div class="m-branch-tag" style="color:var(--b1)">PATH A — EXISTING USER</div>
+        <div class="m-branch-title" style="color:var(--b1)">Goes to Dashboard</div>
+        <div class="m-branch-desc">Shows total stock (840 bags), 12 active clients, and recent IN/OUT entries. Bottom tab bar: Stock · Temp · Staff · Bill.</div>
+      </div>
+      <div class="m-branch" style="border-color:var(--border)">
+        <div class="m-branch-tag">PATH B — NEW USER</div>
+        <div class="m-branch-title" style="color:var(--text)">Register then Dashboard</div>
+        <div class="m-branch-desc">Fills name, phone, password → account created → lands on empty Dashboard with prompt to add first stock entry.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; Goods arrive at facility → open Stock tab</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- B — GOODS ARRIVAL -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone zb">
+  <div class="zone-hdr"><div class="ztag csky">B</div><div class="ztitle" style="color:var(--sky)">Goods Arrival & Inward Voucher</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:196px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--text)">Stock</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="s-row"><div class="chip cb1 chip-sm">840 bags</div><div class="chip csky chip-sm">12 clients</div></div>
+          <div class="s-sep"></div>
+          <div class="s-rowsb"><div style="flex:1;height:6px;border-radius:3px;background:var(--glass)"></div><div class="chip cb1 chip-sm" style="margin-left:3px">IN</div></div>
+          <div class="s-rowsb"><div style="flex:1;height:6px;border-radius:3px;background:var(--glass)"></div><div class="chip ccor chip-sm" style="margin-left:3px">OUT</div></div>
+          <div class="s-sep"></div>
+          <div class="btn csky">+ Add stock entry</div>
+        </div>
+        <div class="ph-foot"><span class="act" style="color:var(--sky)">Stock</span><span>Temp</span><span>Staff</span><span>Bill</span></div>
+      </div>
+      <div class="ph-lbl">Stock list</div>
+    </div>
+    <div class="arrow" style="color:var(--sky)"><div class="arr-line"><div class="arr-shaft" style="background:var(--sky)"></div><div class="arr-head" style="border-color:var(--sky)"></div></div><div class="arr-lbl">tap add stock</div></div>
+    <div class="diamond-wrap"><div class="diamond" style="background:var(--sky-d);border-color:var(--sky-b)"><div class="diamond-inner" style="color:var(--sky)">Space<br>free?</div></div><div class="d-lbl">Check storage</div></div>
+    <div class="branches" style="margin-left:4px">
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--ai);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--ai)"></div><div class="arr-head" style="border-color:var(--ai)"></div></div><div class="arr-lbl" style="color:var(--ai)">Yes → Space Map</div></div>
+        <div class="ph-wrap"><div class="scard cai"><strong>→ Zone B2</strong><div>Space Map + AI</div><div style="opacity:.6;font-size:7px">See next zone ↓</div></div><div class="ph-lbl">Space selection</div></div>
+      </div>
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--red);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--red)"></div><div class="arr-head" style="border-color:var(--red)"></div></div><div class="arr-lbl" style="color:var(--red)">No space</div></div>
+        <div class="ph-wrap"><div class="errblock"><strong>Storage full!</strong><div style="margin-bottom:5px;opacity:.7">Cannot accept goods.</div><div class="btn cred" style="width:auto;display:inline-block;padding:3px 9px">Notify client</div></div><div class="ph-lbl">No-space error</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--sky)">STEP 1</div>
+      <div class="step-title" style="color:var(--sky)">Stock tab — tap Add Stock Entry</div>
+      <div class="step-desc">Manager taps "+ Add stock entry". App checks if any chamber has free space.</div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--sky)"></div><div class="m-arrow-head" style="border-color:var(--sky)"></div><div class="m-arrow-lbl">check storage</div></div>
+    <div class="m-branches">
+      <div class="m-branch" style="border-color:var(--ai-b);background:var(--ai-d)">
+        <div class="m-branch-tag" style="color:var(--ai)">IF SPACE AVAILABLE → ZONE B2</div>
+        <div class="m-branch-title" style="color:var(--ai)">Open Space Map</div>
+        <div class="m-branch-desc">App opens the isometric space map. AI suggests the best slot across all 5 chambers. See Zone B2 below.</div>
+      </div>
+      <div class="m-branch" style="border-color:var(--red-b);background:var(--red-d)">
+        <div class="m-branch-tag" style="color:var(--red)">IF NO SPACE</div>
+        <div class="m-branch-title" style="color:var(--red)">Storage full alert</div>
+        <div class="m-branch-desc">Error screen shown. Manager notifies client that goods cannot be accepted. No voucher created.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; Space found → open Space Map to allocate slot</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- B2 — SPACE MAP -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone zbs">
+  <div class="zone-hdr"><div class="ztag cai">B2</div><div class="ztitle" style="color:var(--ai)">Space Map — Isometric View & AI Suggestion</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:230px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--ai)">Space Map</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div style="font-size:6px;color:var(--muted);margin-bottom:3px;font-family:var(--fb)">5 chambers overview</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:4px">
+            <div class="iso-cell occ" style="height:18px;aspect-ratio:unset;border-radius:3px;font-size:5.5px">A<br>FULL</div>
+            <div class="iso-cell free" style="height:18px;aspect-ratio:unset;border-radius:3px;font-size:5.5px">B<br>FREE</div>
+            <div class="iso-cell part" style="height:18px;aspect-ratio:unset;border-radius:3px;font-size:5.5px">C<br>PART</div>
+            <div class="iso-cell free" style="height:18px;aspect-ratio:unset;border-radius:3px;font-size:5.5px">D<br>FREE</div>
+            <div class="iso-cell occ" style="height:18px;aspect-ratio:unset;border-radius:3px;font-size:5.5px">E<br>FULL</div>
+          </div>
+          <div class="ai-pill"><strong>AI suggests: Chamber B</strong><div>-6°C · 60% free · near dock</div></div>
+          <div class="btn cai">Open Chamber B</div>
+        </div>
+        <div class="ph-foot"><span>Stock</span><span class="act" style="color:var(--ai)">Space</span><span>Staff</span><span>Bill</span></div>
+      </div>
+      <div class="ph-lbl">Space overview</div>
+    </div>
+    <div class="arrow" style="color:var(--ai)"><div class="arr-line"><div class="arr-shaft" style="background:var(--ai)"></div><div class="arr-head" style="border-color:var(--ai)"></div></div><div class="arr-lbl">tap chamber B</div></div>
+    <div class="ph-wrap">
+      <div class="phone" style="height:230px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--ai)">Chamber B — Slots</div></div>
+        <div class="ph-body">
+          <div class="iso-grid">
+            <div class="iso-cell occ">B1</div><div class="iso-cell occ">B2</div><div class="iso-cell free">B3</div>
+            <div class="iso-cell occ">B4</div><div class="iso-cell free">B5</div><div class="iso-cell occ">B6</div>
+            <div class="iso-cell sel">B7</div><div class="iso-cell free">B8</div><div class="iso-cell occ">B9</div><div class="iso-cell free">B10</div>
+          </div>
+          <div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px">
+            <div class="chip cred chip-sm">■ Occupied</div><div class="chip cb1 chip-sm">■ Free</div>
+            <div class="chip cai chip-sm">■ Selected</div><div class="chip camb chip-sm">■ Partial</div>
+          </div>
+          <div class="ai-pill"><strong>AI: Use B7</strong><div>Near dock · temp stable</div></div>
+        </div>
+      </div>
+      <div class="ph-lbl">Isometric slot map</div>
+    </div>
+    <div class="arrow" style="color:var(--ai)"><div class="arr-line"><div class="arr-shaft" style="background:var(--ai)"></div><div class="arr-head" style="border-color:var(--ai)"></div></div><div class="arr-lbl">select B7</div></div>
+    <div class="ph-wrap">
+      <div class="phone" style="height:230px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--sky)">Inward Voucher</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="s-lbl">Client</div><div class="s-field">Ramesh Sahu</div>
+          <div class="s-lbl">Goods type</div><div class="s-field">Imli</div>
+          <div class="s-lbl">Quantity</div><div class="s-field">40 bags</div>
+          <div class="s-lbl">AI-allocated space</div>
+          <div class="chip cai chip-blk">Chamber B · Slot B7</div>
+          <div class="btn csky">Create voucher</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Create inward voucher</div>
+    </div>
+    <div class="arrow" style="color:var(--sky)"><div class="arr-line"><div class="arr-shaft" style="background:var(--sky)"></div><div class="arr-head" style="border-color:var(--sky)"></div></div><div class="arr-lbl">created</div></div>
+    <div class="ph-wrap">
+      <div class="phone" style="height:230px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--sky)">INW-001 Created</div></div>
+        <div class="ph-body">
+          <div class="chip csky chip-blk">+40 bags added</div>
+          <div class="s-lbl" style="margin-top:3px">Client</div><div class="s-val" style="color:var(--text)">Ramesh Sahu</div>
+          <div class="s-lbl">Goods</div><div class="s-val" style="color:var(--text)">Imli — 40 bags</div>
+          <div class="s-lbl">Location</div><div class="s-val" style="color:var(--ai)">Chamber B · B7</div>
+          <div class="s-lbl">Date</div><div class="s-val" style="color:var(--muted);font-size:7px">01 Apr 2026 · 10:22</div>
+          <div class="btn cwa">Share on WhatsApp</div>
+          <div class="btn cdim" style="margin-top:2px">Download PDF</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Voucher confirmed</div>
+    </div>
+    <div class="arrow" style="color:var(--wa)"><div class="arr-line"><div class="arr-shaft" style="background:var(--wa)"></div><div class="arr-head" style="border-color:var(--wa)"></div></div><div class="arr-lbl" style="color:var(--wa)">send WA</div></div>
+    <div class="ph-wrap">
+      <div class="wa-phone" style="height:230px">
+        <div class="wa-head"><div class="wa-htitle">WhatsApp — Ramesh</div></div>
+        <div class="wa-body">
+          <div class="wa-bubble"><strong>INW-001</strong><div>Ramesh Sahu</div><div>Imli – 40 bags</div><div>Location: B · B7</div><div style="font-size:6px;opacity:.5;margin-top:2px">Sheetala Cold Store</div></div>
+          <div class="wa-tick">✓✓ Delivered</div>
+        </div>
+      </div>
+      <div class="ph-lbl">WA voucher sent</div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--ai)">STEP 1</div>
+      <div class="step-title" style="color:var(--ai)">5-chamber overview</div>
+      <div class="step-desc">App shows all chambers at a glance. AI highlights the best one based on temperature stability and free capacity.</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0">
+        <div class="m-iso-cell occ">A<br><span style="font-size:7px">FULL</span></div>
+        <div class="m-iso-cell free">B<br><span style="font-size:7px">FREE</span></div>
+        <div class="m-iso-cell part">C<br><span style="font-size:7px">PART</span></div>
+        <div class="m-iso-cell free">D<br><span style="font-size:7px">FREE</span></div>
+        <div class="m-iso-cell occ">E<br><span style="font-size:7px">FULL</span></div>
+      </div>
+      <div class="m-ai-pill"><strong>✦ AI suggests: Chamber B</strong><div>Temperature: -6°C ✓ · 60% capacity free · near loading dock · best match for Imli</div></div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--ai)"></div><div class="m-arrow-head" style="border-color:var(--ai)"></div><div class="m-arrow-lbl">tap Chamber B</div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--ai)">STEP 2</div>
+      <div class="step-title" style="color:var(--ai)">Isometric slot view — Chamber B</div>
+      <div class="step-desc">Colour-coded grid shows each slot: red = occupied, blue = free, indigo = AI-selected, amber = partial. Manager can override AI and pick manually.</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0">
+        <div class="m-iso-cell occ">B1</div><div class="m-iso-cell occ">B2</div><div class="m-iso-cell free">B3</div>
+        <div class="m-iso-cell occ">B4</div><div class="m-iso-cell free">B5</div><div class="m-iso-cell occ">B6</div>
+        <div class="m-iso-cell sel">B7</div><div class="m-iso-cell free">B8</div><div class="m-iso-cell occ">B9</div><div class="m-iso-cell free">B10</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <div class="chip cred">■ Occupied</div><div class="chip cb1">■ Free</div><div class="chip cai">■ AI selected</div><div class="chip camb">■ Partial</div>
+      </div>
+      <div class="m-ai-pill"><strong>✦ AI: Use Slot B7</strong><div>Near loading dock · temperature stable · no goods expiring soon</div></div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--ai)"></div><div class="m-arrow-head" style="border-color:var(--ai)"></div><div class="m-arrow-lbl">select B7</div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--sky)">STEP 3</div>
+      <div class="step-title" style="color:var(--sky)">Create Inward Voucher</div>
+      <div class="step-desc">Form auto-fills the AI-allocated space. Manager enters client, goods type, and quantity then creates the voucher.</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Client</div><div class="s-field">Ramesh Sahu</div>
+        <div class="s-lbl">Goods type</div><div class="s-field">Imli</div>
+        <div class="s-lbl">Quantity</div><div class="s-field">40 bags</div>
+        <div class="s-lbl">AI-allocated space</div>
+        <div class="chip cai chip-blk" style="font-size:10px;padding:4px 8px">Chamber B · Slot B7</div>
+        <div class="btn csky" style="max-width:240px;margin-top:6px">Create voucher</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--sky)"></div><div class="m-arrow-head" style="border-color:var(--sky)"></div><div class="m-arrow-lbl">voucher created</div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--sky)">STEP 4</div>
+      <div class="step-title" style="color:var(--sky)">INW-001 Confirmed</div>
+      <div class="step-desc">Voucher created. Stock updated. Share on WhatsApp or download PDF.</div>
+      <div style="margin-top:6px">
+        <div class="chip csky chip-blk" style="font-size:10px;padding:4px 8px">+40 bags added to stock</div>
+        <div class="s-lbl" style="margin-top:6px">Location</div><div class="s-val" style="color:var(--ai)">Chamber B · Slot B7</div>
+        <div class="btn cwa" style="max-width:240px;margin-top:4px">Share on WhatsApp</div>
+        <div class="btn cdim" style="max-width:240px;margin-top:4px">Download PDF</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--wa)"></div><div class="m-arrow-head" style="border-color:var(--wa)"></div><div class="m-arrow-lbl">send</div></div>
+    <div class="m-wa">
+      <div class="wa-head"><div class="wa-htitle">WhatsApp — Ramesh Sahu</div></div>
+      <div class="wa-body">
+        <div class="wa-bubble"><strong>INW-001 — Inward Voucher</strong><div>Ramesh Sahu · Imli – 40 bags</div><div>Location: Chamber B · Slot B7</div><div>Date: 01 Apr 2026 · 10:22 AM</div><div style="font-size:8px;opacity:.5;margin-top:3px">Sheetala Cold Store</div></div>
+        <div class="wa-tick">✓✓ Delivered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; Goods stored → monitor chamber temperatures daily</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- C — TEMPERATURE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone zc">
+  <div class="zone-hdr"><div class="ztag cb2">C</div><div class="ztitle" style="color:var(--b2)">Temperature Monitoring</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:210px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--text)">Temperature Log</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="chip cred chip-blk chip-sm" style="margin-bottom:4px">⚠ 1 chamber alert</div>
+          <div class="s-lbl">Chamber A</div><div class="bar-track"><div class="bf-b1" style="width:55%"></div></div>
+          <div class="s-rowsb" style="margin-bottom:3px"><span style="font-size:7px;color:var(--b1)">-8°C</span><span style="font-size:7px;color:var(--b1)">✓ Safe</span></div>
+          <div class="s-lbl">Chamber B</div><div class="bar-track"><div class="bf-red" style="width:90%"></div></div>
+          <div class="s-rowsb" style="margin-bottom:3px"><span style="font-size:7px;color:var(--red)">+7°C</span><span style="font-size:7px;color:var(--red)">⚠ Alert</span></div>
+          <div class="s-lbl">Chamber C</div><div class="bar-track"><div class="bf-b1" style="width:40%"></div></div>
+          <div class="s-rowsb" style="margin-bottom:5px"><span style="font-size:7px;color:var(--b1)">-5°C</span><span style="font-size:7px;color:var(--b1)">✓ Safe</span></div>
+          <div class="btn cb2">Log temperature</div>
+        </div>
+        <div class="ph-foot"><span>Stock</span><span class="act" style="color:var(--b2)">Temp</span><span>Staff</span><span>Bill</span></div>
+      </div>
+      <div class="ph-lbl">Temp list</div>
+    </div>
+    <div class="arrow" style="color:var(--b2)"><div class="arr-line"><div class="arr-shaft" style="background:var(--b2)"></div><div class="arr-head" style="border-color:var(--b2)"></div></div><div class="arr-lbl">tap Chamber B</div></div>
+    <div class="diamond-wrap"><div class="diamond" style="background:var(--b2-d);border-color:var(--b2-b)"><div class="diamond-inner" style="color:var(--b2)">Out of<br>range?</div></div><div class="d-lbl">Check range</div></div>
+    <div class="branches" style="margin-left:4px">
+      <div class="branch-row" style="align-items:flex-start">
+        <div class="arrow" style="color:var(--b2);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--b2)"></div><div class="arr-head" style="border-color:var(--b2)"></div></div><div class="arr-lbl" style="color:var(--b2)">Yes — log</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:210px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--b2)">Log Temp — Ch. B</div></div>
+            <div class="ph-body">
+              <div class="chip cred chip-blk chip-sm">Previous: +7°C alert</div>
+              <div class="s-lbl" style="margin-top:3px">New temperature (°C)</div>
+              <div style="border:1px solid var(--b2-b);border-radius:5px;padding:5px;text-align:center;font-size:14px;font-weight:700;font-family:var(--fh);color:var(--b2);margin-bottom:4px">-4</div>
+              <div class="chip cb1 chip-blk chip-sm" style="margin-bottom:4px">Safe: -10°C to +5°C</div>
+              <div class="s-lbl">Note (optional)</div><div class="s-field">compressor restarted</div>
+              <div class="btn cb2">Save log</div>
+            </div>
+          </div>
+          <div class="ph-lbl">Log modal</div>
+        </div>
+        <div class="arrow" style="color:var(--b2);min-width:32px"><div class="arr-line"><div class="arr-shaft" style="background:var(--b2)"></div><div class="arr-head" style="border-color:var(--b2)"></div></div><div class="arr-lbl">confirm</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:210px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--b2)">Confirm Log</div></div>
+            <div class="ph-body">
+              <div class="s-lbl">Previous</div><div class="s-val" style="color:var(--red)">+7°C (alert)</div>
+              <div class="s-lbl">New reading</div><div class="s-val" style="color:var(--b1)">-4°C</div>
+              <div class="s-lbl">Status</div><div class="chip cb1 chip-sm" style="margin-bottom:4px">Safe ✓</div>
+              <div class="s-lbl">Time</div><div class="s-val" style="color:var(--muted);font-size:7px">11:34 AM today</div>
+              <div class="btn cb2" style="margin-top:4px">Confirm & save</div>
+              <div class="btn cdim" style="margin-top:2px">Edit</div>
+            </div>
+          </div>
+          <div class="ph-lbl">Confirm</div>
+        </div>
+        <div class="arrow" style="color:var(--b2);min-width:32px"><div class="arr-line"><div class="arr-shaft" style="background:var(--b2)"></div><div class="arr-head" style="border-color:var(--b2)"></div></div><div class="arr-lbl">saved</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:210px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--text)">Temperature Log</div></div>
+            <div class="ph-body">
+              <div class="chip cb1 chip-blk chip-sm">0 alerts — all safe ✓</div>
+              <div class="s-lbl" style="margin-top:4px">Chamber A — -8°C</div><div class="bar-track"><div class="bf-b1" style="width:55%"></div></div>
+              <div class="s-lbl">Chamber B — -4°C</div><div class="bar-track"><div class="bf-b1" style="width:38%"></div></div>
+              <div class="chip cb1 chip-sm" style="margin-bottom:4px">Logged 11:34 AM ✓</div>
+              <div class="s-lbl">Chamber C — -5°C</div><div class="bar-track"><div class="bf-b1" style="width:42%"></div></div>
+            </div>
+            <div class="ph-foot"><span>Stock</span><span class="act" style="color:var(--b2)">Temp</span><span>Staff</span><span>Bill</span></div>
+          </div>
+          <div class="ph-lbl">Alert cleared</div>
+        </div>
+      </div>
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--muted);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--muted)"></div><div class="arr-head" style="border-color:var(--muted)"></div></div><div class="arr-lbl">No alert</div></div>
+        <div class="ph-wrap"><div class="scard cb1"><strong>All safe</strong><div>No action needed</div><div style="opacity:.6">Log routine reading</div></div><div class="ph-lbl">All safe state</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--b2)">STEP 1</div>
+      <div class="step-title" style="color:var(--b2)">Temperature list</div>
+      <div class="step-desc">Manager sees all chamber readings. Chamber B shows +7°C — outside safe range (-10°C to +5°C). Alert badge shown.</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Chamber A</div><div class="bar-track"><div class="bf-b1" style="width:55%"></div></div>
+        <div class="s-rowsb" style="margin-bottom:6px"><span style="font-size:11px;color:var(--b1)">-8°C</span><span style="font-size:10px;color:var(--b1)">✓ Safe</span></div>
+        <div class="s-lbl">Chamber B</div><div class="bar-track"><div class="bf-red" style="width:90%"></div></div>
+        <div class="s-rowsb" style="margin-bottom:6px"><span style="font-size:11px;color:var(--red)">+7°C</span><span style="font-size:10px;color:var(--red)">⚠ Alert!</span></div>
+        <div class="s-lbl">Chamber C</div><div class="bar-track"><div class="bf-b1" style="width:40%"></div></div>
+        <div class="s-rowsb"><span style="font-size:11px;color:var(--b1)">-5°C</span><span style="font-size:10px;color:var(--b1)">✓ Safe</span></div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--b2)"></div><div class="m-arrow-head" style="border-color:var(--b2)"></div><div class="m-arrow-lbl">tap Chamber B → Log temp</div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--b2)">STEP 2</div>
+      <div class="step-title" style="color:var(--b2)">Log new temperature</div>
+      <div class="step-desc">Modal opens. Shows previous reading (+7°C). Manager enters new temperature. Safe range shown as reference. Optional note field.</div>
+      <div style="margin-top:8px">
+        <div class="chip cred chip-blk" style="font-size:10px;padding:4px">Previous: +7°C — alert</div>
+        <div style="border:1px solid var(--b2-b);border-radius:8px;padding:10px;text-align:center;font-size:20px;font-weight:700;font-family:var(--fh);color:var(--b2);margin:8px 0">-4 °C</div>
+        <div class="chip cb1 chip-blk" style="font-size:9px;margin-bottom:8px">Safe range: -10°C to +5°C</div>
+        <div class="s-lbl">Note (optional)</div><div class="s-field">compressor restarted</div>
+        <div class="btn cb2" style="max-width:240px;margin-top:6px">Save log</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--b2)"></div><div class="m-arrow-head" style="border-color:var(--b2)"></div><div class="m-arrow-lbl">confirm &amp; save</div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--b2)">STEP 3</div>
+      <div class="step-title" style="color:var(--b2)">Alert cleared</div>
+      <div class="step-desc">Temperature list refreshes. Chamber B now shows -4°C in the safe range. Alert badge disappears. Timestamp recorded.</div>
+      <div style="margin-top:8px">
+        <div class="chip cb1 chip-blk" style="font-size:10px;padding:4px 8px">0 alerts — all 3 chambers safe ✓</div>
+        <div class="s-lbl" style="margin-top:6px">Chamber B — -4°C</div><div class="bar-track"><div class="bf-b1" style="width:38%"></div></div>
+        <div class="chip cb1" style="font-size:9px">Logged 11:34 AM ✓</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; Start of day → staff attendance & task assignment</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- D — STAFF -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone zd">
+  <div class="zone-hdr"><div class="ztag camb">D</div><div class="ztitle" style="color:var(--amb)">Staff Attendance & Tasks</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:228px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--text)">Staff & Tasks</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="s-row" style="margin-bottom:4px"><div class="chip cb1 chip-sm">Present: 3</div><div class="chip camb chip-sm">Open: 2</div></div>
+          <div class="s-lbl">Attendance</div>
+          <div class="s-rowsb"><span style="font-size:7px">Rajesh Kumar</span><div class="toggle ton"><div class="tdot"></div></div></div>
+          <div class="s-rowsb" style="margin:3px 0"><span style="font-size:7px">Mohan Singh</span><div class="toggle ton"><div class="tdot"></div></div></div>
+          <div class="s-rowsb" style="margin-bottom:4px"><span style="font-size:7px">Sunita Bai</span><div class="toggle toff"><div class="tdot"></div></div></div>
+          <div class="s-sep"></div>
+          <div class="s-lbl">Tasks</div>
+          <div class="s-row" style="margin-top:2px"><div class="cb cboff"></div><span style="font-size:7px;margin-left:4px">Check Chamber B seals</span></div>
+          <div class="s-row" style="margin:3px 0"><div class="cb cbon"></div><span style="font-size:7px;margin-left:4px;color:var(--muted);text-decoration:line-through">Stock count done</span></div>
+          <div class="btn camb" style="margin-top:4px">+ Add task</div>
+        </div>
+        <div class="ph-foot"><span>Stock</span><span>Temp</span><span class="act" style="color:var(--amb)">Staff</span><span>Bill</span></div>
+      </div>
+      <div class="ph-lbl">Staff list</div>
+    </div>
+    <div class="branches" style="margin-left:0">
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--amb);min-width:44px"><div class="arr-line"><div class="arr-shaft" style="background:var(--amb)"></div><div class="arr-head" style="border-color:var(--amb)"></div></div><div class="arr-lbl">toggle present</div></div>
+        <div class="ph-wrap">
+          <div class="branch-tag" style="color:var(--amb)">1 — Attendance</div>
+          <div class="phone" style="height:116px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--amb)">Attendance</div></div>
+            <div class="ph-body">
+              <div class="s-rowsb"><span style="font-size:7px">Rajesh</span><div class="toggle ton"><div class="tdot"></div></div></div>
+              <div class="s-rowsb" style="margin:3px 0"><span style="font-size:7px">Mohan</span><div class="toggle ton"><div class="tdot"></div></div></div>
+              <div class="s-rowsb" style="margin-bottom:4px"><span style="font-size:7px">Sunita</span><div class="toggle toff"><div class="tdot"></div></div></div>
+              <div class="btn camb">Save</div>
+            </div>
+          </div>
+          <div class="ph-lbl">Mark attendance</div>
+        </div>
+        <div class="arrow" style="color:var(--amb);min-width:28px"><div class="arr-line"><div class="arr-shaft" style="background:var(--amb)"></div><div class="arr-head" style="border-color:var(--amb)"></div></div></div>
+        <div class="ph-wrap"><div class="scard camb" style="margin-top:18px"><strong>Saved ✓</strong><div>3/4 present</div><div style="opacity:.6;font-size:7px">Sunita: absent</div></div><div class="ph-lbl">Recorded</div></div>
+      </div>
+      <div class="branch-row" style="align-items:flex-start">
+        <div class="arrow" style="color:var(--amb);min-width:44px"><div class="arr-line"><div class="arr-shaft" style="background:var(--amb)"></div><div class="arr-head" style="border-color:var(--amb)"></div></div><div class="arr-lbl">tap add task</div></div>
+        <div class="ph-wrap">
+          <div class="branch-tag" style="color:var(--amb)">2 — Add task</div>
+          <div class="phone" style="height:146px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--amb)">Add Task</div></div>
+            <div class="ph-body">
+              <div class="s-lbl">Task</div><div class="s-field">Check Chamber B seals</div>
+              <div class="s-lbl">Assign to</div><div class="s-field">Rajesh Kumar</div>
+              <div class="s-row" style="margin-bottom:4px"><div class="chip cred chip-sm">High</div><div class="chip camb chip-sm" style="opacity:.5">Med</div></div>
+              <div class="btn camb">Assign task</div>
+            </div>
+          </div>
+          <div class="ph-lbl">Add & assign</div>
+        </div>
+        <div class="arrow" style="color:var(--amb);min-width:28px"><div class="arr-line"><div class="arr-shaft" style="background:var(--amb)"></div><div class="arr-head" style="border-color:var(--amb)"></div></div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:146px;margin-top:18px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--text)">Task list</div></div>
+            <div class="ph-body">
+              <div class="s-row" style="margin-bottom:4px"><div class="cb cboff"></div><div style="flex:1;font-size:7px;margin-left:4px">Check seals</div><div class="chip cred chip-sm">High</div></div>
+              <div class="s-row"><div class="cb cbon"></div><div style="font-size:7px;margin-left:4px;color:var(--muted);text-decoration:line-through">Stock count</div></div>
+            </div>
+          </div>
+          <div class="ph-lbl">Task list</div>
+        </div>
+      </div>
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--amb);min-width:44px"><div class="arr-line"><div class="arr-shaft" style="background:var(--amb)"></div><div class="arr-head" style="border-color:var(--amb)"></div></div><div class="arr-lbl">tick checkbox</div></div>
+        <div class="ph-wrap">
+          <div class="branch-tag" style="color:var(--amb)">3 — Mark done</div>
+          <div class="scard cb1"><strong>Task done ✓</strong><div>"Check Ch. B seals"</div><div style="opacity:.6">by Rajesh Kumar</div><div style="font-size:7px;opacity:.5;margin-top:2px">Open: 1 remaining</div></div>
+          <div class="ph-lbl">Completed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--amb)">STEP 1 — Mark attendance</div>
+      <div class="step-title" style="color:var(--amb)">Daily attendance toggle</div>
+      <div class="step-desc">Manager toggles each staff member present/absent. Saved with timestamp.</div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <div class="s-rowsb"><span style="font-size:13px">Rajesh Kumar</span><div class="toggle ton" style="width:32px;height:18px"><div class="tdot" style="width:12px;height:12px"></div></div></div>
+        <div class="s-rowsb"><span style="font-size:13px">Mohan Singh</span><div class="toggle ton" style="width:32px;height:18px"><div class="tdot" style="width:12px;height:12px"></div></div></div>
+        <div class="s-rowsb"><span style="font-size:13px">Sunita Bai</span><div class="toggle toff" style="width:32px;height:18px"><div class="tdot" style="width:12px;height:12px"></div></div></div>
+      </div>
+      <div class="btn camb" style="max-width:200px;margin-top:10px">Save attendance</div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--amb)"></div><div class="m-arrow-head" style="border-color:var(--amb)"></div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--amb)">STEP 2 — Assign task</div>
+      <div class="step-title" style="color:var(--amb)">Add & assign tasks</div>
+      <div class="step-desc">Manager adds a task, assigns to a staff member, sets priority. Task appears in the staff member's list.</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Task description</div><div class="s-field">Check Chamber B seals</div>
+        <div class="s-lbl">Assign to</div><div class="s-field">Rajesh Kumar</div>
+        <div class="s-row" style="margin:4px 0 6px"><div class="chip cred">High priority</div></div>
+        <div class="btn camb" style="max-width:200px">Assign task</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--amb)"></div><div class="m-arrow-head" style="border-color:var(--amb)"></div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--amb)">STEP 3 — Mark done</div>
+      <div class="step-title" style="color:var(--amb)">Staff ticks task complete</div>
+      <div class="step-desc">Staff member checks the box when task is done. Manager sees it in the list with a strikethrough.</div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px">
+        <div class="s-row"><div class="cb cboff" style="width:14px;height:14px"></div><span style="font-size:12px;margin-left:6px">Check Chamber B seals</span><div class="chip cred" style="margin-left:auto;font-size:9px">High</div></div>
+        <div class="s-row"><div class="cb cbon" style="width:14px;height:14px"></div><span style="font-size:12px;margin-left:6px;color:var(--muted);text-decoration:line-through">Stock count</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; Client requests goods out or storage period ends → generate invoice</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- E — BILLING -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone ze">
+  <div class="zone-hdr"><div class="ztag ccor">E</div><div class="ztitle" style="color:var(--cor)">Billing & Invoice</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:218px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--text)">Billing</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="chip ccor chip-blk chip-sm">Revenue: ₹1,24,000</div>
+          <div class="s-lbl">Client</div><div class="s-field">Select client</div>
+          <div style="display:flex;gap:3px"><div style="flex:1"><div class="s-lbl">Bags</div><div class="s-field">40</div></div><div style="flex:1"><div class="s-lbl">Days</div><div class="s-field">15</div></div></div>
+          <div style="display:flex;gap:3px"><div style="flex:1"><div class="s-lbl">Rate/bag</div><div class="s-field">₹20</div></div><div style="flex:1"><div class="s-lbl">Total</div><div class="s-field" style="color:var(--cor)">auto</div></div></div>
+          <div class="btn ccor">Generate invoice</div>
+        </div>
+        <div class="ph-foot"><span>Stock</span><span>Temp</span><span>Staff</span><span class="act" style="color:var(--cor)">Bill</span></div>
+      </div>
+      <div class="ph-lbl">Bill tab</div>
+    </div>
+    <div class="arrow" style="color:var(--cor)"><div class="arr-line"><div class="arr-shaft" style="background:var(--cor)"></div><div class="arr-head" style="border-color:var(--cor)"></div></div><div class="arr-lbl">fill & generate</div></div>
+    <div class="ph-wrap">
+      <div class="phone" style="height:218px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--cor)">INV-003 Preview</div></div>
+        <div class="ph-body">
+          <div class="s-lbl">Client</div><div class="s-val" style="color:var(--text)">Ramesh Sahu</div>
+          <div class="s-lbl">Goods</div><div class="s-val" style="color:var(--text)">Imli — 40 bags</div>
+          <div class="s-lbl">Duration</div><div class="s-val" style="color:var(--text)">15 days</div>
+          <div class="s-sep"></div>
+          <div class="s-rowsb" style="margin-bottom:4px"><div class="s-lbl" style="font-size:7.5px">Total</div><div style="font-size:14px;font-weight:800;font-family:var(--fh);color:var(--cor)">₹12,000</div></div>
+          <div class="btn cwa">Send on WhatsApp</div>
+          <div class="btn cdim" style="margin-top:2px">Download PDF</div>
+          <div class="btn cb1" style="margin-top:2px">Mark as paid</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Invoice preview</div>
+    </div>
+    <div class="branches" style="margin-left:0">
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--wa);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--wa)"></div><div class="arr-head" style="border-color:var(--wa)"></div></div><div class="arr-lbl" style="color:var(--wa)">send WA</div></div>
+        <div class="ph-wrap">
+          <div class="wa-phone" style="height:134px">
+            <div class="wa-head"><div class="wa-htitle">WhatsApp — Ramesh</div></div>
+            <div class="wa-body">
+              <div class="wa-bubble"><strong>Invoice INV-003</strong><div>Imli – 40 bags × 15d</div><div style="font-size:8px;font-weight:700;color:var(--wa)">₹12,000</div></div>
+              <div class="wa-tick">✓✓ Delivered</div>
+            </div>
+          </div>
+          <div class="ph-lbl">WA invoice</div>
+        </div>
+      </div>
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--cor);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--cor)"></div><div class="arr-head" style="border-color:var(--cor)"></div></div><div class="arr-lbl">mark paid</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:108px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--b1)">Payment Received</div></div>
+            <div class="ph-body">
+              <div class="chip cb1 chip-blk chip-sm">INV-003 — PAID ✓</div>
+              <div class="s-lbl" style="margin-top:3px">Amount</div><div class="s-val" style="color:var(--b1)">₹12,000</div>
+              <div class="s-lbl">New total</div><div class="s-val" style="font-size:7px">₹1,36,000</div>
+            </div>
+          </div>
+          <div class="ph-lbl">Payment recorded</div>
+        </div>
+      </div>
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--muted);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--muted)"></div><div class="arr-head" style="border-color:var(--muted)"></div></div><div class="arr-lbl">download</div></div>
+        <div class="ph-wrap"><div class="scard cdim" style="margin-top:8px"><strong style="color:var(--text)">INV-003.pdf</strong><div>Downloaded</div></div><div class="ph-lbl">PDF saved</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--cor)">STEP 1</div>
+      <div class="step-title" style="color:var(--cor)">Fill billing form</div>
+      <div class="step-desc">Manager fills client, bags, days, rate. Total auto-calculates.</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Client</div><div class="s-field">Ramesh Sahu</div>
+        <div style="display:flex;gap:8px"><div style="flex:1"><div class="s-lbl">Bags</div><div class="s-field">40</div></div><div style="flex:1"><div class="s-lbl">Days</div><div class="s-field">15</div></div></div>
+        <div style="display:flex;gap:8px"><div style="flex:1"><div class="s-lbl">Rate/bag</div><div class="s-field">₹20</div></div><div style="flex:1"><div class="s-lbl">Total</div><div class="s-field" style="color:var(--cor);font-weight:600">₹12,000</div></div></div>
+        <div class="btn ccor" style="max-width:240px;margin-top:6px">Generate invoice</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--cor)"></div><div class="m-arrow-head" style="border-color:var(--cor)"></div></div>
+    <div class="m-branches">
+      <div class="m-branch" style="border-color:var(--wa-b);background:var(--wa-d)">
+        <div class="m-branch-tag" style="color:var(--wa)">ACTION A — WHATSAPP</div>
+        <div class="m-branch-title" style="color:var(--wa)">Send invoice on WhatsApp</div>
+        <div class="m-branch-desc">Invoice sent as a message to client. Shows amount, goods, and duration. Delivered confirmation shown.</div>
+      </div>
+      <div class="m-branch" style="border-color:var(--b1-b);background:var(--b1-d)">
+        <div class="m-branch-tag" style="color:var(--b1)">ACTION B — MARK PAID</div>
+        <div class="m-branch-title" style="color:var(--b1)">Record payment received</div>
+        <div class="m-branch-desc">Invoice marked as PAID. Revenue total updates to ₹1,36,000. Invoice status changes in the list.</div>
+      </div>
+      <div class="m-branch" style="border-color:var(--border)">
+        <div class="m-branch-tag">ACTION C — PDF</div>
+        <div class="m-branch-title" style="color:var(--text)">Download PDF</div>
+        <div class="m-branch-desc">Invoice PDF saved to device for records or printing.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; End of day → owner receives daily summary</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- F — OWNER REPORT -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone zf">
+  <div class="zone-hdr"><div class="ztag cpur">F</div><div class="ztitle" style="color:var(--pur)">Owner Report</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:212px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--text)">Reports</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="chip cpur chip-blk chip-sm">Daily Summary</div>
+          <div class="s-sep" style="margin-top:3px"></div>
+          <div class="s-lbl">Revenue</div><div style="font-size:14px;font-weight:800;font-family:var(--fh);color:var(--pur);margin-bottom:3px">₹1,36,000</div>
+          <div class="s-lbl">Stock</div><div class="s-val" style="color:var(--text)">840 bags · 12 clients</div>
+          <div class="s-lbl">Chambers</div><div class="chip cb1 chip-sm" style="margin-bottom:5px">All 3 safe ✓</div>
+          <div class="btn cwa">Send to owner (WA)</div>
+          <div class="btn cpur" style="margin-top:2px">Download PDF</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Owner report</div>
+    </div>
+    <div class="branches" style="margin-left:0">
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--wa);min-width:44px"><div class="arr-line"><div class="arr-shaft" style="background:var(--wa)"></div><div class="arr-head" style="border-color:var(--wa)"></div></div><div class="arr-lbl" style="color:var(--wa)">send WA</div></div>
+        <div class="ph-wrap">
+          <div class="wa-phone" style="height:156px">
+            <div class="wa-head"><div class="wa-htitle">WhatsApp — Owner</div></div>
+            <div class="wa-body">
+              <div class="wa-bubble"><strong>Daily Report</strong><div>Revenue: ₹1,36,000</div><div>Stock: 840 bags · 12 clients</div><div>Chambers: All safe</div><div style="font-size:6px;opacity:.5;margin-top:2px">Sheetala Cold Store</div></div>
+              <div class="wa-tick">✓✓ Sent to owner</div>
+            </div>
+          </div>
+          <div class="ph-lbl">WA to owner</div>
+        </div>
+      </div>
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--pur);min-width:44px"><div class="arr-line"><div class="arr-shaft" style="background:var(--pur)"></div><div class="arr-head" style="border-color:var(--pur)"></div></div><div class="arr-lbl">download PDF</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:128px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--pur)">Monthly PDF</div></div>
+            <div class="ph-body">
+              <div class="s-lbl">Period</div><div class="s-val" style="color:var(--text)">March 2026</div>
+              <div class="s-lbl">Revenue</div><div class="s-val" style="color:var(--pur)">₹1,36,000</div>
+              <div class="btn cpur">Download</div>
+            </div>
+          </div>
+          <div class="ph-lbl">PDF download</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--pur)">STEP 1</div>
+      <div class="step-title" style="color:var(--pur)">Daily summary screen</div>
+      <div class="step-desc">Manager sees a full summary: total revenue, stock levels, active clients, and chamber status. Can send directly to owner.</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Total revenue</div>
+        <div style="font-size:22px;font-weight:800;font-family:var(--fh);color:var(--pur);margin-bottom:6px">₹1,36,000</div>
+        <div class="s-lbl">Stock in store</div><div class="s-val" style="color:var(--text)">840 bags · 12 active clients</div>
+        <div class="s-lbl">Chambers</div><div class="chip cb1" style="font-size:10px;margin-bottom:8px">All 3 chambers safe ✓</div>
+        <div class="btn cwa" style="max-width:240px">Send to owner (WhatsApp)</div>
+        <div class="btn cpur" style="max-width:240px;margin-top:5px">Download PDF</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--wa)"></div><div class="m-arrow-head" style="border-color:var(--wa)"></div></div>
+    <div class="m-wa">
+      <div class="wa-head"><div class="wa-htitle">WhatsApp — Owner</div></div>
+      <div class="wa-body">
+        <div class="wa-bubble"><strong>Daily Report — Sheetala</strong><div>Revenue: ₹1,36,000</div><div>Stock: 840 bags · 12 clients</div><div>Chambers: All 3 safe ✓</div><div style="font-size:8px;opacity:.5;margin-top:2px">Sent by Sheetala Cold Store app</div></div>
+        <div class="wa-tick">✓✓ Sent to owner</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cross"><div class="cross-line"></div><span class="cross-text">↓ &nbsp; Client requests goods out → outward → space freed → invoice triggered</span><div class="cross-liner"></div></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- G — OUTWARD -->
+<!-- ═══════════════════════════════════════ -->
+<div class="zone zg">
+  <div class="zone-hdr"><div class="ztag cpnk">G</div><div class="ztitle" style="color:var(--pnk)">Goods Outward</div></div>
+
+  <!-- DESKTOP -->
+  <div class="flow-row">
+    <div class="ph-wrap">
+      <div class="phone" style="height:214px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--text)">Outward Entry</div></div>
+        <div class="ph-body">
+          <div class="lt"><div class="lt-opt lt-on">EN</div><div class="lt-opt lt-off">हिं</div></div>
+          <div class="s-lbl">Client</div><div class="s-field">Ramesh Sahu</div>
+          <div class="s-lbl">Goods</div><div class="s-field">Imli</div>
+          <div class="s-lbl">Bags out</div><div class="s-field">40 bags</div>
+          <div class="s-lbl">Location</div><div class="chip cpnk chip-blk chip-sm">Chamber B · Slot B7</div>
+          <div class="s-lbl">Driver / Vehicle</div><div class="s-field">Deepak — MP04 1234</div>
+          <div class="btn cpnk">Create outward</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Outward form</div>
+    </div>
+    <div class="arrow" style="color:var(--pnk)"><div class="arr-line"><div class="arr-shaft" style="background:var(--pnk)"></div><div class="arr-head" style="border-color:var(--pnk)"></div></div><div class="arr-lbl">created</div></div>
+    <div class="ph-wrap">
+      <div class="phone" style="height:214px">
+        <div class="ph-head"><div class="ph-title" style="color:var(--pnk)">OUTW-001</div></div>
+        <div class="ph-body">
+          <div class="s-lbl">Client</div><div class="s-val" style="color:var(--text)">Ramesh Sahu</div>
+          <div class="s-lbl">Goods out</div><div class="s-val" style="color:var(--text)">Imli — 40 bags</div>
+          <div class="s-lbl">Space freed</div><div class="s-val" style="color:var(--b1)">B · B7: now free</div>
+          <div class="s-sep"></div>
+          <div class="s-lbl">Stock updated</div><div class="chip ccor chip-sm" style="margin-bottom:4px">800 bags (−40)</div>
+          <div class="btn cwa">Share on WhatsApp</div>
+          <div class="btn ccor" style="margin-top:2px">Generate invoice now</div>
+        </div>
+      </div>
+      <div class="ph-lbl">Outward voucher</div>
+    </div>
+    <div class="branches" style="margin-left:0">
+      <div class="branch-row">
+        <div class="arrow" style="color:var(--wa);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--wa)"></div><div class="arr-head" style="border-color:var(--wa)"></div></div><div class="arr-lbl" style="color:var(--wa)">send WA</div></div>
+        <div class="ph-wrap">
+          <div class="wa-phone" style="height:120px">
+            <div class="wa-head"><div class="wa-htitle">WhatsApp — Ramesh</div></div>
+            <div class="wa-body">
+              <div class="wa-bubble"><strong>OUTW-001</strong><div>40 bags released · B7 free</div></div>
+              <div class="wa-tick">✓✓ Delivered</div>
+            </div>
+          </div>
+          <div class="ph-lbl">WA outward</div>
+        </div>
+      </div>
+      <div class="branch-row" style="align-items:flex-start">
+        <div class="arrow" style="color:var(--cor);min-width:36px"><div class="arr-line"><div class="arr-shaft" style="background:var(--cor)"></div><div class="arr-head" style="border-color:var(--cor)"></div></div><div class="arr-lbl">trigger invoice</div></div>
+        <div class="ph-wrap">
+          <div class="phone" style="height:114px">
+            <div class="ph-head"><div class="ph-title" style="color:var(--cor)">Invoice ready</div></div>
+            <div class="ph-body">
+              <div style="font-family:var(--fb);font-size:8px;color:var(--muted);margin-bottom:5px;line-height:1.4">Goods out for Ramesh.<br>Generate invoice now?</div>
+              <div style="display:flex;gap:4px"><div class="btn ccor" style="flex:1">Yes</div><div class="btn cdim" style="flex:1">Later</div></div>
+            </div>
+          </div>
+          <div class="ph-lbl">Invoice prompt</div>
+        </div>
+        <div class="arrow" style="color:var(--cor);min-width:28px"><div class="arr-line"><div class="arr-shaft" style="background:var(--cor)"></div><div class="arr-head" style="border-color:var(--cor)"></div></div><div class="arr-lbl">→ Zone E</div></div>
+        <div class="ph-wrap"><div class="scard ccor" style="margin-top:14px"><strong>Loops to Zone E</strong><div>Full billing cycle</div></div><div class="ph-lbl">Back to billing</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div class="flow-col">
+    <div class="step-card">
+      <div class="step-num" style="color:var(--pnk)">STEP 1</div>
+      <div class="step-title" style="color:var(--pnk)">Create outward entry</div>
+      <div class="step-desc">Manager fills client, goods, bags, and vehicle details. Location auto-filled from the inward voucher.</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Client</div><div class="s-field">Ramesh Sahu</div>
+        <div class="s-lbl">Goods</div><div class="s-field">Imli — 40 bags</div>
+        <div class="s-lbl">Location (auto)</div>
+        <div class="chip cpnk chip-blk" style="font-size:10px;padding:4px 8px;margin-bottom:5px">Chamber B · Slot B7</div>
+        <div class="s-lbl">Driver / Vehicle</div><div class="s-field">Deepak — MP04 XX 1234</div>
+        <div class="btn cpnk" style="max-width:240px;margin-top:6px">Create outward</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--pnk)"></div><div class="m-arrow-head" style="border-color:var(--pnk)"></div></div>
+    <div class="step-card">
+      <div class="step-num" style="color:var(--pnk)">STEP 2</div>
+      <div class="step-title" style="color:var(--pnk)">OUTW-001 created — space freed</div>
+      <div class="step-desc">Voucher generated. Slot B7 in Chamber B is freed. Stock count updated to 800 bags (-40).</div>
+      <div style="margin-top:8px">
+        <div class="s-lbl">Space freed</div><div class="s-val" style="color:var(--b1)">Chamber B · B7: now free</div>
+        <div class="chip ccor" style="font-size:10px;margin-bottom:8px">Stock: 800 bags (−40)</div>
+        <div class="btn cwa" style="max-width:240px">Share on WhatsApp</div>
+        <div class="btn ccor" style="max-width:240px;margin-top:5px">Generate invoice now</div>
+      </div>
+    </div>
+    <div class="m-arrow"><div class="m-arrow-line" style="background:var(--cor)"></div><div class="m-arrow-head" style="border-color:var(--cor)"></div><div class="m-arrow-lbl">trigger invoice → loops to Zone E</div></div>
+    <div class="step-card" style="border-color:var(--cor-b);background:var(--cor-d)">
+      <div class="step-num" style="color:var(--cor)">LOOPS TO ZONE E</div>
+      <div class="step-title" style="color:var(--cor)">Invoice generation</div>
+      <div class="step-desc">App prompts to generate invoice for Ramesh. Manager taps Yes → full billing cycle runs: preview → WhatsApp → mark paid.</div>
+    </div>
+  </div>
+</div>
+
+<footer>SHEETALA COLD STORAGE &nbsp;·&nbsp; COMPLETE USER FLOW &nbsp;·&nbsp; 8 ZONES &nbsp;·&nbsp; AKSHAR + INTER &nbsp;·&nbsp; DARK THEME</footer>
+</div>
+</body>
+</html>
